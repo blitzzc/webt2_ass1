@@ -6,8 +6,11 @@ const PORT = 3000;
 
 app.use(express.urlencoded({ extended: true}));
 
+app.use(express.static(path.join(__dirname, 'public')));
+
 function calculateBMI(weight, height) {
-  return weight/ (height*height)
+    const heightInMeters = height / 100;
+    return weight / (heightInMeters ** 2);
 }
 
 function getBMICategory(bmi) {
@@ -53,6 +56,7 @@ app.post('/calculate-bmi', (req, res) => {
     <!DOCTYPE html>
     <html lang="en">
     <head>
+        <link rel="stylesheet" href="/style.css">
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>BMI Result</title>
