@@ -57,9 +57,28 @@ app.post('/calculate-bmi', (req, res) => {
     !Number.isFinite(height) ||
     weight <= 0 ||
     height <= 0
-  ) {
-    return res.status(400).send('Please enter valid weight and height')
-  }
+) {
+    return res.status(400).send(`
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Invalid Input</title>
+            <link rel="stylesheet" href="/style.css">
+        </head>
+        <body>
+            <div class="container">
+                <h1 class="error">Invalid Input</h1>
+
+                <p>Weight and height must be positive numbers.</p>
+
+                <a href="/">Try Again</a>
+            </div>
+        </body>
+        </html>
+    `);
+}
 
   const bmi = calculateBMI(weight, height);
   const category = getBMICategory(bmi);
