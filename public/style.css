@@ -90,3 +90,19 @@ p {
         font-size: 24px;
     }
 }
+
+.underweight {
+    color: #2563eb;
+}
+
+.normal {
+    color: #16a34a;
+}
+
+.overweight {
+    color: #a16207;
+}
+
+.obese {
+    color: #dc2626;
+}
