@@ -14,7 +14,7 @@ function getBMICategory(bmi) {
   if (bmi < 18.5) {
     return "Underweight";
   } else if (18.5 <= bmi && bmi < 25) {
-    return "Normalweight";
+    return "Normal weight";
   } else if (25 <= bmi && bmi < 30) {
     return "Overweight";
   } else {
@@ -49,7 +49,27 @@ app.post('/calculate-bmi', (req, res) => {
   const bmi = calculateBMI(weight, height);
   const category = getBMICategory(bmi);
 
-  res.send(`Your BMI is ${bmi.toFixed(2)}. Category: ${category}`);
+  res.send(`
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>BMI Result</title>
+    </head>
+    <body>
+        <div class="container">
+            <h1>Your BMI Result</h1>
+
+            <h2>${bmi.toFixed(2)}</h2>
+
+            <p>Category: ${category}</p>
+
+            <a href="/">Calculate Again</a>
+        </div>
+    </body>
+    </html>
+`);
 });
 
 app.listen(PORT, () => {
